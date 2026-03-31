@@ -1,0 +1,19 @@
+<launch>
+  <!-- 从机摄像头配置 -->
+  <arg name="camera_name" default="slave_cam" />
+  
+  <!-- 使用不同的视频设备号 -->
+  <node name="$(arg camera_name)" pkg="usb_cam" type="usb_cam_node" respawn="true" respawn_delay="2" output="screen">
+    <param name="video_device" value="/dev/video0" />  <!-- 从机使用video1 -->
+    <param name="image_width" value="640" />
+    <param name="image_height" value="480" />
+    <param name="pixel_format" value="yuyv" />
+    <param name="camera_frame_id" value="$(arg camera_name)" />  <!-- 唯一帧ID -->
+    <param name="io_method" value="mmap"/>
+    
+    <!-- 重映射所有话题到从机命名空间 -->
+    <remap from="image_raw" to="$(arg camera_name)/image_raw" />
+    <remap from="camera_info" to="$(arg camera_name)/camera_info" />
+  </node>
+
+</launch>

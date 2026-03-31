@@ -1,0 +1,3 @@
+<launch>
+    <node pkg="DOG_TEST" type="asr_result.py" name="asr_result" output="screen"/>
+</launch>
